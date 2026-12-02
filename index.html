@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://kondirovv.sourcecraft.site/nexus-digital/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f6ff">
 <meta name="description" content="Nexus Digital — продающие сайты, Telegram- и MAX-боты, ИИ-помощники и автоматизация процессов для бизнеса.">
@@ -108,6 +109,8 @@ h3{font-size:22px;line-height:1.22}
 .example-tag{position:absolute;left:16px;bottom:16px;z-index:1;background:rgba(255,255,255,.9);border-radius:999px;padding:9px 12px;font-size:12px;font-weight:800}
 .example-copy{padding:22px}
 .example-copy p{margin-top:10px;color:var(--muted)}
+#cases{grid-column:1/-1;scroll-margin-top:96px}
+#cases .button{margin-top:14px}
 .facts{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 18px 42px rgba(78,53,160,.08)}
 .facts-list{display:grid;gap:14px;margin-top:18px}
 .fact{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:flex-start}
@@ -135,7 +138,6 @@ h3{font-size:22px;line-height:1.22}
 .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .footer-links{display:flex;flex-wrap:wrap;gap:14px 22px}
 .sources{margin-top:16px;font-size:12px;line-height:1.6}
-.mobile-cta{display:none}
 :focus-visible{outline:3px solid #ff9a5e;outline-offset:3px}
 @media (max-width:1080px){
   .hero-grid,.results-layout,.faq,.cta{grid-template-columns:1fr}
@@ -159,11 +161,120 @@ h3{font-size:22px;line-height:1.22}
   .service-media,.example-media{height:190px}
   .cta{padding:34px 22px;border-radius:24px}
   .footer-top{flex-direction:column}
-  .footer{padding-bottom:108px}
-  .mobile-cta{display:block;position:fixed;bottom:0;left:0;right:0;z-index:35;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(248,246,255,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-  .mobile-cta .button{width:100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.service-media img{transition:none}}
+
+/* Исправление мобильной версии Nexus Digital */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.hero-grid, .hero-copy, .hero-media,
+.nav, .brand, .section-heading {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .nav {
+    gap: 10px;
+  }
+
+  .brand {
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.25;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+  }
+
+  .navlinks {
+    flex-shrink: 0;
+  }
+
+  .navlinks .button {
+    max-width: 135px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 7.5vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .hero-copy .eyebrow {
+    display: block;
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-copy p {
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-actions .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-points, .services, .example-grid,
+  .steps, .strip-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section h2 {
+    font-size: clamp(26px, 7vw, 36px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 13px;
+  }
+
+  .navlinks .button {
+    max-width: 115px;
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -200,7 +311,7 @@ h3{font-size:22px;line-height:1.22}
       </div>
       <div class="hero-media" aria-label="Фотография современного рабочего пространства и карточки преимуществ">
         <div class="hero-photo-card">
-          <img src="images/developer.webp" alt="Иллюстрация: разработчик работает за ноутбуком">
+          <img src="images/developer.webp" fetchpriority="high" alt="Иллюстрация: разработчик работает за ноутбуком">
         </div>
         <div class="hero-glass hero-card-a">
           <div class="hero-micro">первое впечатление</div>
@@ -238,7 +349,7 @@ h3{font-size:22px;line-height:1.22}
       <div class="services">
         <article class="service">
           <div class="service-media">
-            <img src="images/website.webp" alt="Иллюстрация: пример сайта на экране ноутбука">
+            <img src="images/website.webp" loading="lazy" decoding="async" alt="Иллюстрация: пример сайта на экране ноутбука">
             <span class="service-label">Сайт, который хочется открыть ещё раз</span>
           </div>
           <div class="service-body">
@@ -251,7 +362,7 @@ h3{font-size:22px;line-height:1.22}
 
         <article class="service">
           <div class="service-media">
-            <img src="images/chatbot.webp" alt="Иллюстрация: бот в мессенджере на смартфоне">
+            <img src="images/chatbot.webp" loading="lazy" decoding="async" alt="Иллюстрация: бот в мессенджере на смартфоне">
             <span class="service-label">Общение с клиентом — быстрее и удобнее</span>
           </div>
           <div class="service-body">
@@ -264,7 +375,7 @@ h3{font-size:22px;line-height:1.22}
 
         <article class="service">
           <div class="service-media">
-            <img src="images/automation.webp" alt="Иллюстрация: команда обсуждает графики и автоматизацию">
+            <img src="images/automation.webp" loading="lazy" decoding="async" alt="Иллюстрация: команда обсуждает графики и автоматизацию">
             <span class="service-label">Меньше ручных действий — больше порядка</span>
           </div>
           <div class="service-body">
@@ -277,7 +388,7 @@ h3{font-size:22px;line-height:1.22}
 
         <article class="service">
           <div class="service-media">
-            <img src="images/ai-assistant.webp" alt="Иллюстрация: ИИ-помощник на ноутбуке и смартфоне">
+            <img src="images/ai-assistant.webp" loading="lazy" decoding="async" alt="Иллюстрация: ИИ-помощник на ноутбуке и смартфоне">
             <span class="service-label">ИИ как помощник, а не как модное слово</span>
           </div>
           <div class="service-body">
@@ -329,7 +440,7 @@ h3{font-size:22px;line-height:1.22}
         <div class="example-grid">
           <article class="example">
             <div class="example-media">
-              <img src="images/website.webp" alt="Иллюстрация: концепт сайта на ноутбуке">
+              <img src="images/website.webp" loading="lazy" decoding="async" alt="Иллюстрация: концепт сайта на ноутбуке">
               <span class="example-tag">Для услуг и специалистов</span>
             </div>
             <div class="example-copy">
@@ -339,7 +450,7 @@ h3{font-size:22px;line-height:1.22}
           </article>
           <article class="example">
             <div class="example-media">
-              <img src="images/chatbot.webp" alt="Иллюстрация: чат-бот на смартфоне">
+              <img src="images/chatbot.webp" loading="lazy" decoding="async" alt="Иллюстрация: чат-бот на смартфоне">
               <span class="example-tag">Для магазина и переписок</span>
             </div>
             <div class="example-copy">
@@ -349,12 +460,20 @@ h3{font-size:22px;line-height:1.22}
           </article>
           <article class="example">
             <div class="example-media">
-              <img src="images/shop-demo.webp" alt="Концепт онлайн-каталога для магазина на экране ноутбука">
+              <img src="images/shop-demo.webp" loading="lazy" decoding="async" alt="Концепт онлайн-каталога для магазина на экране ноутбука">
               <span class="example-tag">Для команды и процессов</span>
             </div>
             <div class="example-copy">
               <h3>Больше порядка в работе</h3>
               <p>Когда обращения, задачи и повторяющиеся процессы организованы лучше, легче масштабировать работу и не терять важное.</p>
+            </div>
+          </article>
+          <article class="example" id="cases" aria-labelledby="max-case-title">
+            <div class="example-copy">
+              <span class="eyebrow">Собственный проект</span>
+              <h3 id="max-case-title">Nexus Digital Manager — бот для приёма заявок</h3>
+              <p>В MAX клиент выбирает услугу, описывает задачу и указывает желаемые сроки. Бот передаёт заявку менеджеру и подтверждает отправку клиенту.</p>
+              <a class="button small primary" href="https://max.ru/id503198822600_1_bot" target="_blank" rel="noopener noreferrer">Попробовать бота в MAX ↗</a>
             </div>
           </article>
         </div>
@@ -463,7 +582,6 @@ h3{font-size:22px;line-height:1.22}
   </div>
 </footer>
 
-<div class="mobile-cta"><a class="button primary" href="#contact">Хочу обсудить проект ↗</a></div>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
